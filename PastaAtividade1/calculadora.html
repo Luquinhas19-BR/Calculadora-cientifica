@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALC/86 — Calculadora Científica</title>
+<meta name="description" content="Calculadora de operações complexas e científicas, 100% client-side, sem dependência de backend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="instrument">
+
+  <header class="instrument__header">
+    <div class="brand">
+      <span class="brand__mark">∑</span>
+      <div class="brand__text">
+        <span class="brand__name">CALC/86</span>
+        <span class="brand__tag">instrumento de cálculo científico</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="switch" id="angleSwitch" type="button" aria-pressed="false" title="Alternar entre graus e radianos">
+        <span class="switch__label switch__label--deg">DEG</span>
+        <span class="switch__track"><span class="switch__knob"></span></span>
+        <span class="switch__label switch__label--rad">RAD</span>
+      </button>
+      <div class="indicator" id="memIndicator" title="Memória">
+        <span>M</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="instrument__body">
+
+    <section class="tape" aria-label="Fita de histórico de cálculos">
+      <div class="tape__head">FITA</div>
+      <div class="tape__scroll" id="tapeScroll">
+        <ol class="tape__entries" id="tapeEntries"></ol>
+      </div>
+      <button class="tape__clear" id="clearTape" type="button">limpar fita</button>
+    </section>
+
+    <section class="panel" aria-label="Calculadora">
+
+      <div class="display" id="displayWrap">
+        <div class="display__expr" id="exprLine" aria-live="off">0</div>
+        <div class="display__result" id="resultLine" aria-live="polite">0</div>
+        <div class="display__error" id="errorLine" role="alert"></div>
+      </div>
+
+      <div class="keys">
+
+        <div class="keys__row keys__row--mem">
+          <button class="key key--mem" data-action="mc">MC</button>
+          <button class="key key--mem" data-action="mr">MR</button>
+          <button class="key key--mem" data-action="mplus">M+</button>
+          <button class="key key--mem" data-action="mminus">M−</button>
+          <button class="key key--util" data-action="clear">AC</button>
+          <button class="key key--util" data-action="del">DEL</button>
+        </div>
+
+        <div class="keys__row keys__row--sci">
+          <button class="key key--sci" data-insert="sin(">sin</button>
+          <button class="key key--sci" data-insert="cos(">cos</button>
+          <button class="key key--sci" data-insert="tan(">tan</button>
+          <button class="key key--sci" data-op="^">xʸ</button>
+          <button class="key key--sci" data-insert="sqrt(">√</button>
+          <button class="key key--sci" data-op="!">n!</button>
+        </div>
+
+        <div class="keys__row keys__row--sci">
+          <button class="key key--sci" data-insert="asin(">sin⁻¹</button>
+          <button class="key key--sci" data-insert="acos(">cos⁻¹</button>
+          <button class="key key--sci" data-insert="atan(">tan⁻¹</button>
+          <button class="key key--sci" data-insert="ln(">ln</button>
+          <button class="key key--sci" data-insert="log(">log</button>
+          <button class="key key--sci" data-op="%">%</button>
+        </div>
+
+        <div class="keys__row keys__row--sci">
+          <button class="key key--sci" data-const="pi">π</button>
+          <button class="key key--sci" data-const="e">e</button>
+          <button class="key key--op" data-op="(">(</button>
+          <button class="key key--op" data-op=")">)</button>
+          <button class="key key--sci" data-insert="exp(">eˣ</button>
+          <button class="key key--op" data-op="/">÷</button>
+        </div>
+
+        <div class="keys__row keys__row--num">
+          <button class="key key--num" data-num="7">7</button>
+          <button class="key key--num" data-num="8">8</button>
+          <button class="key key--num" data-num="9">9</button>
+          <button class="key key--op" data-op="*">×</button>
+        </div>
+
+        <div class="keys__row keys__row--num">
+          <button class="key key--num" data-num="4">4</button>
+          <button class="key key--num" data-num="5">5</button>
+          <button class="key key--num" data-num="6">6</button>
+          <button class="key key--op" data-op="-">−</button>
+        </div>
+
+        <div class="keys__row keys__row--num">
+          <button class="key key--num" data-num="1">1</button>
+          <button class="key key--num" data-num="2">2</button>
+          <button class="key key--num" data-num="3">3</button>
+          <button class="key key--op" data-op="+">+</button>
+        </div>
+
+        <div class="keys__row keys__row--num">
+          <button class="key key--num key--zero" data-num="0">0</button>
+          <button class="key key--num" data-num=".">.</button>
+          <button class="key key--equals" id="equalsBtn" data-action="equals">=</button>
+        </div>
+
+      </div>
+
+      <p class="hint">teclado físico funciona: números, + − * / ^ ( ) . Enter (=) Backspace Esc (AC)</p>
+
+    </section>
+
+  </main>
+
+  <footer class="instrument__footer">
+    <span>projeto acadêmico — calculadora de operações complexas e científicas — 100% front-end, sem backend</span>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
